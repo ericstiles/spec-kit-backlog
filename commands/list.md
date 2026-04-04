@@ -8,18 +8,32 @@ Show all spec items currently waiting in `specs/backlog/`, sorted by creation da
 
 ## Steps
 
-Run the list script:
+### Step 1: Run the list script
 
 ```bash
 bash .specify/extensions/backlog/scripts/list.sh
 ```
 
-The script will:
-- Print each backlog item with its slug, title, created date, and overview
-- Sort items oldest-first so the highest-priority aging items surface naturally
-- Prompt next steps if the backlog is empty
+### Step 2: Present the output as a markdown table
+
+Do NOT display the raw script output. Instead, read the results and render them as a markdown table:
+
+```
+📋 **Spec Backlog — {N} items**
+
+| Slug | Title |
+|------|-------|
+| `{slug}` | {title} |
+...
+```
+
+If the backlog is empty, display:
+
+> 📭 Your backlog is empty.
+>
+> Add an item with: `/speckit-backlog-add {name}`
 
 ## Next Steps
 
-- To add a new item: `/speckit.backlog.add {name}`
-- To promote an item: `/speckit.backlog.promote {slug}`
+- To add a new item: `/speckit-backlog-add {name}`
+- To promote an item: `/speckit-backlog-promote {slug}`
