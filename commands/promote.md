@@ -40,18 +40,18 @@ If the file does not exist, stop and inform the user:
 
 Read the full contents of `specs/backlog/$ARGUMENTS.md`. This will be used as the feature description input to `speckit.specify`.
 
-### Step 4: Invoke speckit.specify
+### Step 4: Execute speckit-specify Inline
 
-Pass the contents of the backlog file as the input to `speckit.specify`. This will:
+Do NOT use the Skill tool to invoke `speckit-specify` — it has `disable-model-invocation: true` and will error.
+
+Instead:
+1. Read `.claude/skills/speckit-specify/SKILL.md` to load the full speckit-specify instructions
+2. Execute those instructions directly, using the contents of the backlog file as the `$ARGUMENTS` / feature description input
+
+This will:
 - Create a new feature branch
 - Generate a full spec file from the backlog item's content
 - Run the spec quality validation checklist
-
-Invoke:
-
-```
-/speckit.specify {full contents of specs/backlog/$ARGUMENTS.md}
-```
 
 ### Step 5: Remove the Backlog Item
 
