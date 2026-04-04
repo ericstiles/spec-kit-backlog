@@ -1,10 +1,10 @@
 ---
-description: "Promote a backlog item to the spec folder"
+description: "Promote a backlog item to an active spec using speckit.specify"
 ---
 
 # Backlog: Promote Item
 
-Move a spec item from `specs/backlog/` to `specs/`, marking it as ready for implementation.
+Promote a backlog item from `specs/backlog/` into the full spec workflow by passing it to `speckit.specify`.
 
 ## User Input
 
@@ -12,86 +12,64 @@ $ARGUMENTS
 
 ## Steps
 
-### Step 1: Discover the Target Item
+### Step 1: Require the Slug
 
-If `$ARGUMENTS` is provided, use it as the item slug (filename without `.md`).
+The slug is required. Use `$ARGUMENTS` as the slug.
 
-If `$ARGUMENTS` is empty, list available backlog items:
+If `$ARGUMENTS` is empty, stop and tell the user:
 
-```bash
-ls specs/backlog/
-```
-
-Then ask the user:
-
-> Which backlog item would you like to promote? (Enter the filename without `.md`)
+> ❌ A slug is required.
 >
-> Available items:
-> {list output from above}
+> Usage: `/speckit.backlog.promote {slug}`
+>
+> Run `/speckit.backlog.list` to see available backlog items.
 
-### Step 2: Verify the Source File Exists
-
-Check that `specs/backlog/{slug}.md` exists:
+### Step 2: Verify the Backlog File Exists
 
 ```bash
-ls specs/backlog/{slug}.md
+ls specs/backlog/$ARGUMENTS.md
 ```
 
 If the file does not exist, stop and inform the user:
 
-> ❌ No backlog item found at `specs/backlog/{slug}.md`.
+> ❌ No backlog item found at `specs/backlog/$ARGUMENTS.md`.
 >
-> Use `/speckit.backlog.list` to see available items, or `/speckit.backlog.add {name}` to create a new one.
+> Run `/speckit.backlog.list` to see available items.
 
-### Step 3: Check for Target Conflicts
+### Step 3: Read the Backlog File
+
+Read the full contents of `specs/backlog/$ARGUMENTS.md`. This will be used as the feature description input to `speckit.specify`.
+
+### Step 4: Invoke speckit.specify
+
+Pass the contents of the backlog file as the input to `speckit.specify`. This will:
+- Create a new feature branch
+- Generate a full spec file from the backlog item's content
+- Run the spec quality validation checklist
+
+Invoke:
+
+```
+/speckit.specify {full contents of specs/backlog/$ARGUMENTS.md}
+```
+
+### Step 5: Remove the Backlog Item
+
+After `speckit.specify` completes successfully, remove the backlog file:
 
 ```bash
-ls specs/{slug}.md
+rm specs/backlog/$ARGUMENTS.md
 ```
 
-If `specs/{slug}.md` already exists, warn the user and ask how to proceed:
-
-> ⚠️ A spec file already exists at `specs/{slug}.md`.
->
-> Options:
-> 1. Overwrite the existing spec file
-> 2. Keep both (rename the backlog version — you will be prompted for a new name)
-> 3. Cancel
-
-Respect the user's choice before continuing.
-
-### Step 4: Update the File Status
-
-Read the contents of `specs/backlog/{slug}.md`. Find the line:
-
-```
-> **Status:** Backlog
-```
-
-Replace it with:
-
-```
-> **Status:** Active
-> **Promoted:** {today's date in YYYY-MM-DD}
-```
-
-Write the updated contents back to `specs/backlog/{slug}.md` before moving it.
-
-### Step 5: Move the File
-
-```bash
-mv specs/backlog/{slug}.md specs/{slug}.md
-```
-
-### Step 6: Clean Up Empty Backlog Directory (Optional)
+Then check if the backlog directory is now empty:
 
 ```bash
 ls specs/backlog/
 ```
 
-If `specs/backlog/` is now empty, ask the user if they want to remove it:
+If empty, ask the user:
 
-> The backlog directory is now empty. Remove `specs/backlog/`? (y/N)
+> The backlog is now empty. Remove the `specs/backlog/` directory? (y/N)
 
 If yes:
 
@@ -99,10 +77,6 @@ If yes:
 rmdir specs/backlog/
 ```
 
-### Step 7: Confirm
+### Step 6: Confirm
 
-Report success to the user:
-
-> ✅ Promoted: `specs/backlog/{slug}.md` → `specs/{slug}.md`
->
-> The spec item is now active. You can run `/speckit.tasks` to generate implementation tasks from it.
+> ✅ Promoted `$ARGUMENTS` from backlog — spec workflow started via `speckit.specify`.
