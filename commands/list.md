@@ -15,7 +15,7 @@ $ARGUMENTS
 ### Step 1: Check the Backlog Directory
 
 ```bash
-ls spec/backlog/ 2>/dev/null
+ls specs/backlog/ 2>/dev/null
 ```
 
 If the directory does not exist or is empty, inform the user:
@@ -28,7 +28,7 @@ Otherwise, continue.
 
 ### Step 2: Read Each Item's Metadata
 
-For each `.md` file found in `spec/backlog/`, read its first 10 lines to extract:
+For each `.md` file found in `specs/backlog/`, read its first 10 lines to extract:
 - The title (first `#` heading)
 - The created date (`**Created:**` line)
 - Any overview text (content after `## Overview` up to the next heading)

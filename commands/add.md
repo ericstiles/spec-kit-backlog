@@ -4,7 +4,7 @@ description: "Create a new item in the spec backlog"
 
 # Backlog: Add Item
 
-Create a new spec item in the project backlog. Backlog items are stored in `spec/backlog/` and represent future spec work that is not yet ready to be implemented.
+Create a new spec item in the project backlog. Backlog items are stored in `specs/backlog/` and represent future spec work that is not yet ready to be implemented.
 
 ## User Input
 
@@ -29,22 +29,22 @@ Example: "User Authentication Flow" → `user-authentication-flow`
 ### Step 2: Ensure the Backlog Directory Exists
 
 ```bash
-mkdir -p spec/backlog
+mkdir -p specs/backlog
 ```
 
 ### Step 3: Check for Conflicts
 
 ```bash
-ls spec/backlog/
+ls specs/backlog/
 ```
 
-If a file named `{slug}.md` already exists in `spec/backlog/`, inform the user and stop:
+If a file named `{slug}.md` already exists in `specs/backlog/`, inform the user and stop:
 
-> A backlog item named `{slug}` already exists at `spec/backlog/{slug}.md`. Choose a different name or edit the existing file.
+> A backlog item named `{slug}` already exists at `specs/backlog/{slug}.md`. Choose a different name or edit the existing file.
 
 ### Step 4: Create the Backlog Item File
 
-Create the file `spec/backlog/{slug}.md` with this template:
+Create the file `specs/backlog/{slug}.md` with this template:
 
 ```markdown
 # {Title}
@@ -82,7 +82,7 @@ Replace `{today's date}` with today's actual date.
 
 Report success to the user:
 
-> ✅ Backlog item created: `spec/backlog/{slug}.md`
+> ✅ Backlog item created: `specs/backlog/{slug}.md`
 >
 > Edit the file to fill in the details. When ready to promote it to the spec folder, run:
 > `/speckit.backlog.promote {slug}`

@@ -6,9 +6,9 @@ A [Spec Kit](https://github.com/github/spec-kit) extension for managing a backlo
 
 This extension adds a lightweight backlog workflow to your spec-driven development process:
 
-- **Add** spec ideas to `spec/backlog/` before they're ready for implementation
+- **Add** spec ideas to `specs/backlog/` before they're ready for implementation
 - **List** what's waiting in the backlog
-- **Promote** a backlog item to `spec/` when it's ready to be worked on
+- **Promote** a backlog item to `specs/` when it's ready to be worked on
 
 ## Installation
 
@@ -20,7 +20,7 @@ specify extension add --dev /path/to/spec-kit-backlog
 
 ### `/speckit.backlog.add [title]`
 
-Creates a new item in `spec/backlog/`. Generates a structured markdown file with placeholders for overview, problem statement, proposed solution, and acceptance criteria.
+Creates a new item in `specs/backlog/`. Generates a structured markdown file with placeholders for overview, problem statement, proposed solution, and acceptance criteria.
 
 ```
 /speckit.backlog.add user-authentication
@@ -29,7 +29,7 @@ Creates a new item in `spec/backlog/`. Generates a structured markdown file with
 
 ### `/speckit.backlog.list`
 
-Lists all items currently in `spec/backlog/`, sorted by creation date.
+Lists all items currently in `specs/backlog/`, sorted by creation date.
 
 ```
 /speckit.backlog.list
@@ -37,7 +37,7 @@ Lists all items currently in `spec/backlog/`, sorted by creation date.
 
 ### `/speckit.backlog.promote [slug]`
 
-Moves a spec item from `spec/backlog/{slug}.md` to `spec/{slug}.md` and updates its status to `Active`. If no slug is provided, shows available items to choose from.
+Moves a spec item from `specs/backlog/{slug}.md` to `specs/{slug}.md` and updates its status to `Active`. If no slug is provided, shows available items to choose from.
 
 ```
 /speckit.backlog.promote user-authentication
@@ -47,9 +47,9 @@ Moves a spec item from `spec/backlog/{slug}.md` to `spec/{slug}.md` and updates 
 ## Workflow
 
 ```
-/speckit.backlog.add "My Feature"   →  spec/backlog/my-feature.md  (Status: Backlog)
+/speckit.backlog.add "My Feature"   →  specs/backlog/my-feature.md  (Status: Backlog)
      ↓  (edit the file, fill in details)
-/speckit.backlog.promote my-feature →  spec/my-feature.md           (Status: Active)
+/speckit.backlog.promote my-feature →  specs/my-feature.md          (Status: Active)
      ↓
 /speckit.tasks                      →  generate implementation tasks
 ```
@@ -57,7 +57,7 @@ Moves a spec item from `spec/backlog/{slug}.md` to `spec/{slug}.md` and updates 
 ## File Structure
 
 ```
-spec/
+specs/
 ├── backlog/
 │   ├── my-feature.md       ← waiting items
 │   └── another-idea.md
