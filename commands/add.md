@@ -12,13 +12,25 @@ $ARGUMENTS
 
 ## Steps
 
-### Step 1: Parse the Title
+### Step 1: Get the Title
 
-Extract the item title from `$ARGUMENTS`. If no title is provided, ask the user:
+Use `$ARGUMENTS` as the title if provided.
 
-> What would you like to name this backlog item? (e.g. "user-authentication", "payment-flow")
+If `$ARGUMENTS` is empty, ask the user:
 
-Slugify the title for use as a filename:
+> What is the title for this backlog item? (e.g. "User Authentication", "Payment Flow Redesign")
+
+### Step 2: Ask for a Description
+
+Once you have the title, ask the user:
+
+> Briefly describe this backlog item. What problem does it solve or what feature does it add?
+
+Wait for the user's response before continuing. Use it to populate the **Overview** and **Problem Statement** sections of the file.
+
+### Step 3: Slugify the Title
+
+Convert the title to a filename slug:
 - Lowercase all characters
 - Replace spaces and underscores with hyphens
 - Remove any characters that are not alphanumeric or hyphens
@@ -26,13 +38,13 @@ Slugify the title for use as a filename:
 
 Example: "User Authentication Flow" → `user-authentication-flow`
 
-### Step 2: Ensure the Backlog Directory Exists
+### Step 4: Ensure the Backlog Directory Exists
 
 ```bash
 mkdir -p specs/backlog
 ```
 
-### Step 3: Check for Conflicts
+### Step 5: Check for Conflicts
 
 ```bash
 ls specs/backlog/
@@ -42,9 +54,9 @@ If a file named `{slug}.md` already exists in `specs/backlog/`, inform the user 
 
 > A backlog item named `{slug}` already exists at `specs/backlog/{slug}.md`. Choose a different name or edit the existing file.
 
-### Step 4: Create the Backlog Item File
+### Step 6: Create the Backlog Item File
 
-Create the file `specs/backlog/{slug}.md` with this template:
+Create the file `specs/backlog/{slug}.md` using the title and description the user provided:
 
 ```markdown
 # {Title}
@@ -54,11 +66,11 @@ Create the file `specs/backlog/{slug}.md` with this template:
 
 ## Overview
 
-<!-- Describe what this spec item covers at a high level. -->
+{description from user}
 
 ## Problem Statement
 
-<!-- What problem does this solve? Why does it belong in the spec? -->
+{problem statement derived from the user's description}
 
 ## Proposed Solution
 
@@ -75,14 +87,11 @@ Create the file `specs/backlog/{slug}.md` with this template:
 <!-- Any open questions, dependencies, or considerations. -->
 ```
 
-Replace `{Title}` with the human-readable title derived from the user's input (un-slugified, properly capitalized).
-Replace `{today's date}` with today's actual date.
-
-### Step 5: Confirm
+### Step 7: Confirm
 
 Report success to the user:
 
 > ✅ Backlog item created: `specs/backlog/{slug}.md`
 >
-> Edit the file to fill in the details. When ready to promote it to the spec folder, run:
+> Edit the file to fill in the remaining details. When ready to promote it to the spec folder, run:
 > `/speckit.backlog.promote {slug}`
