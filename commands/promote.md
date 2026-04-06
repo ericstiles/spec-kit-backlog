@@ -1,5 +1,10 @@
 ---
 description: "Promote a backlog item to an active spec using speckit.specify"
+handoffs:
+  - label: Clarify the spec
+    agent: speckit.clarify
+  - label: Generate a plan
+    agent: speckit.plan
 ---
 
 # Backlog: Promote Item
