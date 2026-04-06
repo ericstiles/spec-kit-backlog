@@ -28,6 +28,14 @@ Once you have the title, ask the user:
 
 Wait for the user's response before continuing. Use it to populate the **Overview** and **Problem Statement** sections of the file.
 
+### Step 2b: Ask for Priority
+
+Ask the user:
+
+> What priority is this item? (high / medium / low) [default: medium]
+
+If the user provides no answer or presses enter without input, use `medium`.
+
 ### Step 3: Slugify the Title
 
 Convert the title to a filename slug:
@@ -63,6 +71,7 @@ Create the file `specs/backlog/{slug}.md` using the title and description the us
 
 > **Status:** Backlog
 > **Created:** {today's date in YYYY-MM-DD}
+> **Priority:** {priority from user}
 
 ## Overview
 

@@ -21,9 +21,9 @@ Do NOT display the raw script output. Instead, read the results and render them 
 ```
 📋 **Spec Backlog — {N} items**
 
-| Slug | Created | Title |
-|------|---------|-------|
-| `{slug}` | {created} | {title} |
+| Priority | Slug | Created | Title |
+|----------|------|---------|-------|
+| {priority} | `{slug}` | {created} | {title} |
 ...
 ```
 

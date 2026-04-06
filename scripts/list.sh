@@ -11,7 +11,7 @@ if [ ! -d "$BACKLOG_DIR" ]; then
   exit 0
 fi
 
-# Collect .md files
+# Collect .md files (exclude rejected/ subdir)
 shopt -s nullglob
 files=("$BACKLOG_DIR"/*.md)
 shopt -u nullglob
@@ -23,18 +23,24 @@ if [ ${#files[@]} -eq 0 ]; then
   exit 0
 fi
 
-# Sort by Created date extracted from frontmatter, oldest first
-declare -A file_dates
-for file in "${files[@]}"; do
-  date_val=$(grep -m1 "\*\*Created:\*\*" "$file" 2>/dev/null | sed 's/.*\*\*Created:\*\* *//' | tr -d '\r' || echo "0000-00-00")
-  file_dates["$file"]="${date_val:-0000-00-00}"
-done
+# Map priority label to sort key: high=1, medium=2, low=3, unknown=4
+priority_key() {
+  case "$1" in
+    high)   echo "1" ;;
+    medium) echo "2" ;;
+    low)    echo "3" ;;
+    *)      echo "4" ;;
+  esac
+}
 
-# Sort files by date
+# Build sort key: "{priority_key} {date} {file}"
 IFS=$'\n' sorted_files=($(
-  for f in "${!file_dates[@]}"; do
-    echo "${file_dates[$f]} $f"
-  done | sort | awk '{print $2}'
+  for file in "${files[@]}"; do
+    date_val=$(grep -m1 "\*\*Created:\*\*" "$file" 2>/dev/null | sed 's/.*\*\*Created:\*\* *//' | tr -d '\r' || echo "0000-00-00")
+    priority_val=$(grep -m1 "\*\*Priority:\*\*" "$file" 2>/dev/null | sed 's/.*\*\*Priority:\*\* *//' | tr -d '\r' | tr '[:upper:]' '[:lower:]' || echo "")
+    pkey=$(priority_key "${priority_val:-}")
+    echo "${pkey} ${date_val:-0000-00-00} $file"
+  done | sort | awk '{print $3}'
 ))
 unset IFS
 
@@ -46,12 +52,14 @@ for file in "${sorted_files[@]}"; do
   slug=$(basename "$file" .md)
   title=$(grep -m1 "^# " "$file" 2>/dev/null | sed 's/^# //' | tr -d '\r' || echo "$slug")
   created=$(grep -m1 "\*\*Created:\*\*" "$file" 2>/dev/null | sed 's/.*\*\*Created:\*\* *//' | tr -d '\r' || echo "unknown")
+  priority=$(grep -m1 "\*\*Priority:\*\*" "$file" 2>/dev/null | sed 's/.*\*\*Priority:\*\* *//' | tr -d '\r' || echo "")
   overview=$(awk '/^## Overview/{found=1; next} found && /^## /{exit} found && /^<!--/{next} found && /^[[:space:]]*$/{next} found{gsub(/^[[:space:]]+|[[:space:]]+$/, ""); print; exit}' "$file" 2>/dev/null || echo "")
 
   echo ""
   echo "  $slug"
   echo "  Title:    ${title:-$slug}"
   echo "  Created:  ${created:-unknown}"
+  echo "  Priority: ${priority:-medium}"
   echo "  Overview: ${overview:-(no overview yet)}"
 done
 
