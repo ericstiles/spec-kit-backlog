@@ -29,6 +29,11 @@ provides:
       file: "commands/list.md"
       description: "List all items currently in the backlog"
 
+    - name: "speckit.backlog.reject"
+      file: "commands/reject.md"
+      description: "Reject a backlog item and archive it with a reason"
+      aliases: ["speckit.backlog.dismiss"]
+
 tags:
   - "backlog"
   - "spec"
