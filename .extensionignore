@@ -1,0 +1,17 @@
+# Exclude spec-kit project scaffolding and dev files
+.specify/
+.claude/
+.git/
+.github/
+.vscode/
+specs/
+tests/
+docs/
+assets/
+
+# Development files
+.gitignore
+.markdownlint.json
+.specifyignore
+update-install.sh
+CHANGELOG.md
