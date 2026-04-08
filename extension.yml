@@ -4,7 +4,7 @@ extension:
   id: "backlog"
   name: "Spec Kit Backlog"
   version: "1.0.0"
-  description: "Manage a backlog of spec items. Create items in the backlog and promote them to the spec folder when ready."
+  description: "Manage a backlog of spec items. Add ideas to the backlog, then promote them into the full spec workflow via speckit.specify."
   author: "Eric Stiles"
   license: "MIT"
 
@@ -22,7 +22,7 @@ provides:
 
     - name: "speckit.backlog.promote"
       file: "commands/promote.md"
-      description: "Promote a backlog item to the spec folder"
+      description: "Promote a backlog item into the spec workflow via speckit.specify"
       aliases: ["speckit.backlog.graduate"]
 
     - name: "speckit.backlog.list"

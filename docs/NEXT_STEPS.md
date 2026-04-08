@@ -7,7 +7,6 @@ Pending improvements for the `spec-kit-backlog` extension.
 | # | Idea | Notes |
 |---|------|-------|
 | 6 | `after_tasks` hook — prompt to add newly discovered scope items to the backlog | Fires after `speckit.tasks` completes |
-| 7 | Fix `extension.yml` description — still says "promote to spec folder" | Should reflect that `promote` invokes `speckit.specify` |
 | 8 | `backlog.edit {slug}` — AI-assisted editing of an existing backlog item | Reads current content, asks what to change, updates relevant sections |
 | 9 | `backlog.show {slug}` — Display a single item's full content | Quick review without opening the file |
 | 10 | `update-install.sh` auto-confirm — skip the `Continue? [y/N]` prompt | Reduces friction when updating multiple repos |
