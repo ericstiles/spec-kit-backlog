@@ -1,7 +1,9 @@
 {
   "permissions": {
     "allow": [
-      "Bash(bash:*)"
+      "Bash(bash:*)",
+      "Bash(git tag:*)",
+      "Bash(git add:*)"
     ]
   }
 }
