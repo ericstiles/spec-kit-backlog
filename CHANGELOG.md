@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+---
+
+## [1.1.1] - 2026-04-09
+
 ### Added
 - `after_tasks` hook to prompt adding newly discovered scope items to the backlog
 - `backlog.edit {slug}` — AI-assisted editing of an existing backlog item
@@ -15,7 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `changelog-update` skill for managing CHANGELOG.md entries and releases
 
 ### Changed
-- Version bump to `1.1.0`
+- Replaced `v`-prefixed git tags with unprefixed semver tags; updated pre-push hook and release workflow to match
 
 ### Fixed
 - `update-install.sh` auto-confirm to skip the `Continue? [y/N]` prompt
@@ -55,6 +59,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Initial extension with `speckit.backlog.add`, `speckit.backlog.list`, and `speckit.backlog.promote` commands
 - Backlog items stored in `specs/backlog/` as Markdown files
 
-[Unreleased]: https://github.com/spec-kit/spec-kit-backlog/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/spec-kit/spec-kit-backlog/compare/v0.1.0...v1.0.0
-[0.1.0]: https://github.com/spec-kit/spec-kit-backlog/releases/tag/v0.1.0
+[Unreleased]: https://github.com/spec-kit/spec-kit-backlog/compare/1.1.1...HEAD
+[1.1.1]: https://github.com/spec-kit/spec-kit-backlog/compare/1.0.0...1.1.1
+[1.0.0]: https://github.com/spec-kit/spec-kit-backlog/compare/0.1.0...1.0.0
+[0.1.0]: https://github.com/spec-kit/spec-kit-backlog/releases/tag/0.1.0
