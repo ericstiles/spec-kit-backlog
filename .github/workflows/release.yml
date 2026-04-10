@@ -1,0 +1,33 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build zip
+        run: |
+          VERSION=${{ github.ref_name }}
+          zip -r "backlog-${VERSION}.zip" . \
+            --exclude '*.git*' \
+            --exclude '.github/*' \
+            --exclude 'docs/*' \
+            --exclude 'specs/*' \
+            --exclude '.extensionignore' \
+            --exclude 'update-install.sh' \
+            --exclude 'NEXT_STEPS.md'
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: backlog-${{ github.ref_name }}.zip
+          generate_release_notes: true
